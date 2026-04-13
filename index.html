@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff6b88;
+            --secondary-color: #d6336c;
+            --accent-color: #ff4757;
+            --light-pink: #ffe6f2;
+            --dark-pink: #ff9a9e;
+            --page-color: #fff9fb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--light-pink);
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        /* Book Cover */
+        .book-cover {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--dark-pink) 0%, #fad0c4 100%);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            transition: transform 1s ease-in-out;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .book-cover h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5em;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        .book-cover p {
+            font-size: 1.5em;
+            color: white;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .cover-button {
+            background-color: white;
+            color: var(--secondary-color);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .cover-button:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        
+        /* Book Container */
+        .book-container {
+            display: none;
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        /* Page Styles */
+        .page {
+            position: absolute;
+            width: 90%;
+            height: 85%;
+            top: 7.5%;
+            left: 5%;
+            background-color: var(--page-color);
+            border-radius: 5px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            transition: transform 1s ease-in-out;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow-y: auto;
+            backface-visibility: hidden;
+            border: 1px solid #f0c0d0;
+        }
+        
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        .page h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .page h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--primary-color), transparent);
+        }
+        
+        .page p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .illustration {
+            width: 220px;
+            height: 220px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.5s ease;
+            border: 5px solid white;
+        }
+        
+        .illustration:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+        }
+        
+        .illustration img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .illustration:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Page Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .page-content {
+            animation: fadeIn 1s ease-out;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        
+        /* Navigation */
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-sizing: border-box;
+            z-index: 100;
+        }
+        
+        .nav-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-button:hover {
+            background-color: var(--accent-color);
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        
+        .nav-button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .music-player:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        
+        .music-control {
+            background: none;
+            border: none;
+            color: var(--secondary-color);
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .music-control:hover {
+            color: var(--accent-color);
+            transform: scale(1.2);
+        }
+        
+        .volume-control {
+            width: 70px;
+            accent-color: var(--primary-color);
+        }
+        
+        /* Heart Animation */
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Page Turning Effects */
+        .page.turning {
+            transform: rotateY(-150deg);
+            z-index: 100;
+        }
+        
+        .page.active {
+            display: flex;
+            z-index: 10;
+        }
+        
+        .page.next {
+            display: flex;
+            z-index: 5;
+        }
+        
+        /* Flower Decoration */
+        .flower {
+            position: absolute;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .flower-1 {
+            top: 10%;
+            left: 5%;
+            transform: rotate(-15deg);
+            font-size: 4em;
+            color: var(--secondary-color);
+        }
+        
+        .flower-2 {
+            bottom: 15%;
+            right: 8%;
+            transform: rotate(25deg);
+            font-size: 3em;
+            color: var(--primary-color);
+        }
+        
+        /* Special Last Page */
+        .last-page {
+            background: linear-gradient(135deg, #ffc3a0 0%, #ffafbd 100%);
+        }
+        
+        .last-page h1 {
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .last-page p {
+            color: white;
+            font-weight: bold;
+        }
+        
+        .proposal {
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+            padding: 0 10px;
+        }
+        
+        /* Confetti Effect */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .book-cover h1 {
+                font-size: 3em;
+            }
+            
+            .book-cover p {
+                font-size: 1.2em;
+            }
+            
+            .cover-button {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+            
+            .page {
+                width: 95%;
+                height: 80%;
+                top: 10%;
+                left: 2.5%;
+                padding: 20px;
+            }
+            
+            .page h1 {
+                font-size: 2em;
+                margin-bottom: 15px;
+            }
+            
+            .page p {
+                font-size: 1em;
+                line-height: 1.6;
+            }
+            
+            .illustration {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .nav-button {
+                padding: 10px 15px;
+                font-size: 0.8em;
+            }
+            
+            .music-player {
+                top: 10px;
+                right: 10px;
+                padding: 6px 10px;
+            }
+            
+            .volume-control {
+                width: 60px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .book-cover h1 {
+                font-size: 2.5em;
+            }
+            
+            .page h1 {
+                font-size: 1.8em;
+            }
+            
+            .illustration {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .proposal h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Book Cover -->
+    <div class="book-cover" id="cover">
+        <h1>Our Love Story</h1>
+        <p>A journey of hearts intertwined</p>
+        <button class="cover-button" onclick="startStory()">
+            <i class="fas fa-heart" style="margin-right: 8px;"></i> Open Our Story
+        </button>
+        
+        <!-- Floating hearts -->
+        <div class="heart" style="left: 20%; font-size: 2em;">❤️</div>
+        <div class="heart" style="left: 40%; font-size: 1.5em;">❤️</div>
+        <div class="heart" style="left: 60%; font-size: 2.5em;">❤️</div>
+        <div class="heart" style="left: 80%; font-size: 1.8em;">❤️</div>
+    </div>
+    
+    <!-- Book Container -->
+    <div class="book-container" id="book">
+        <!-- Page 1 -->
+        <div class="page" id="page1">
+            <div class="flower flower-1">🌹</div>
+            <div class="flower flower-2">🌸</div>
+            <div class="page-content">
+                <h1>Humari Pehli Mulakat</h1>
+                <div class="illustration">
+                    <img src="first time.png" alt="Our first meeting">
+                </div>
+                <p>Ye sab shuru hua tab se jab maine aapko pehli baar dekha tha vo pal mai kabhi ni bhul sakta aapne black tshirt aur black pajama pehan rakha tha gym se nikal kar jaa rahe the tab maine aapko pehli baar dekha tha aapki aankhe aur aapki smile mujhe sabse jyada pyaari lagi thi aapke gaalo par padte vo dimples bas vahi mai apna dil kho betha tha...</p>
+            </div>
+        </div>
+        
+        <!-- Page 2 -->
+        <div class="page" id="page2">
+            <div class="flower flower-1">🌺</div>
+            <div class="flower flower-2">🌷</div>
+            <div class="page-content">
+                <h1>Getting to Know You</h1>
+                <div class="illustration">
+                    <img src="hug from behind.jpeg" alt="Our first meeting">
+                </div>
+                <p>Humari jab dheere dheere baate hone lagi tab mujhe ehsas hua ki mujhe aap ka hi intjaar tha apni life mai dheere dheere aapki har ek baat mere chehre ki muskaan ka reason ban gayi aur aapki taraf mujhe kheech kar le gayi.</p>
+            </div>
+        </div>
+        
+        <!-- Page 3 -->
+        <div class="page" id="page3">
+            <div class="flower flower-1">🌻</div>
+            <div class="flower flower-2">💐</div>
+            <div class="page-content">
+                <h1>Woh Khaas Pal !!!</h1>
+                <div class="illustration">
+                    <img src="waffle.png" alt="Our first meeting">
+                </div>
+                <p>Vo special moment mujhe humesha yaad rahega jab first time mai aur aap waffles khaane gaye the aur vahi maine pehli baar aapka hath pakda tha aapka hath pakad kar kasam se aisa laga tha ki bas yahi vo sath hai jo mujhe chahiye apni puri lifetime ke liye aur iske liye mai kuch bhi kar sakta hu...</p>
+            </div>
+        </div>
+
+        <!-- Page 4 -->
+        <div class="page" id="page4">
+            <div class="flower flower-1">🌹</div>
+            <div class="flower flower-2">🌸</div>
+            <div class="page-content">
+                <h1>Humara Pehla Hug</h1>
+                <div class="illustration">
+                    <img src="hug.jpeg" alt="Our first meeting">
+                </div>
+                <p>Mujhe humesha yaaad rahega jab aapne mujhe first time hug kara tha bike par beth kar peeche se kasam se vo pal ek aisa tha jab mai sab kuch bhul kar bas usi pal mai jeena chahta hu jab bhi tum mujhe hug krte ho mujhe sukoon ka ehsaas hota hai jo mujhe lifetime chahiye</p>
+            </div>
+        </div>
+
+        <!-- Page 5 -->
+        <div class="page" id="page5">
+            <div class="flower flower-1">🌺</div>
+            <div class="flower flower-2">🌷</div>
+            <div class="page-content">
+                <h1>Pehla Kiss</h1>
+                <div class="illustration">
+                    <img src="room kiss.jpeg" alt="Our first meeting">
+                </div>
+                <p>Mujhe yaad hai vo pehla kiss jab maine aapko theater mai kara tha thoda dara hua tha us time par aur aap bhi bht nervous the lekin jab humare lips ne ek dusre ko touch kiya toh vo jo spark tha na vo sabse best tha aur sabse keemti Mujhe vo spark humesha zinda rakhna hai...</p>
+            </div>
+        </div>
+
+        <!-- Page 6 -->
+        <div class="page" id="page6">
+            <div class="flower flower-1">🌻</div>
+            <div class="flower flower-2">💐</div>
+            <div class="page-content">
+                <h1>Humari Pehli Raat</h1>
+                <div class="illustration" width="200px">
+                    <img src="pehli raat.png" alt="Our first meeting">
+                </div>
+                <p>I can't remember that first night jab hum dono sath mai soye the phone par mai tumhe apne pass mehsoos kar paa raha tha aisa lagra tha jaise aap mere pass hi sore ho aur aapki saanso ki awaazz mujhe bht sukoooon deti hai aisa lagta hai ki vo saanse kahi na kahi mera naam le rahi hoti hai...</p>
+            </div>
+        </div>
+
+        <!-- Page 7 -->
+        <div class="page" id="page7">
+            <div class="flower flower-1">🌹</div>
+            <div class="flower flower-2">🌸</div>
+            <div class="page-content">
+                <h1>Khana Khilana Banakar</h1>
+                <div class="illustration">
+                    <img src="food.jpeg" alt="Our first meeting">
+                </div>
+                <p>Yaar pata hai mujhe idli kuch khaas pasand nahi thi pehle lekin jab pehli baar aapne mere liye idli banayi vo bhi itne pyaar se aur itni tasty idli thi ki maine life mai kabhi aisa khana nahi khaya tha mujhe bas aisa lagra tha ki khaata hi rahu mera pet bhar gaya tha lekin mann nahi..Mujhe humesha itne hi pyaar se khana bana kar khilana</p>
+            </div>
+        </div>
+
+        <!-- Page 8 -->
+        <div class="page" id="page8">
+            <div class="flower flower-1">🌺</div>
+            <div class="flower flower-2">🌷</div>
+            <div class="page-content">
+                <h1>Humara Sath Mai Gym Jaana</h1>
+                <div class="illustration">
+                    <img src="dance.png" alt="Our first meeting">
+                </div>
+                <p>Mujhe yaad hai jab hum pehli baar sath mai gym gaye the aur humne sath mil kar exercises kari thi yaar meri life ki sabse best exercises hoti hai jab bhi mai aapke sath gym mai hota hu toh mai pure mann se karta hu sab kuch aur humesha aise hi karna chahta hu...</p>
+            </div>
+        </div>
+
+        <!-- Page 9 -->
+        <div class="page" id="page9">
+            <div class="flower flower-1">🌻</div>
+            <div class="flower flower-2">💐</div>
+            <div class="page-content">
+                <h1>Humara Sath Mai Night Walk Krna</h1>
+                <div class="illustration">
+                    <img src="night walk.png" alt="Our first meeting">
+                </div>
+                <p>Mujhe aaj bhi yaad hai jab hum night walk karne gaye the aur humne sath mil kar baatein ki thi...yaar vo pal bade hi pyaare hai kasam se I really miss those days and I am really missing you every moment Mujhe ab tumhare sath har shaam ko night walk karni hai</p>
+            </div>
+        </div>
+
+        <!-- Page 10 - Last Page -->
+        <div class="page last-page" id="page10">
+            <div class="page-content">
+                <h1>My Promise to You</h1>
+                <div class="illustration">
+                    <img src="singing.jpeg" alt="Our first meeting">
+                </div>
+                <p>Yarr mujhe pta hai mushkile bahut hai lekin ye promise raha chahe jo ho jaye mai humesha sath rahunga humesha sath nibhaunga har problem mai sath khada rahunga chahe jitna marji aap gussa krlo aapse ladne ke baad manane mai ego ni laaunga kabhi aapko rone ni dunga dukh se toh nahi aur humesha aapko samjhunga aapka khyaal rakhunga Raani ni Princess bana kar rakhunga apne sir par betha kar rakhunga Aapko humesha hasata rahunga Kabhi sath nahi chordunga...</p>
+                <div class="proposal">
+                    <h1>Will You Marry Me?</h1>
+                    <p>I love you more than words can express ❤️</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-button" id="prevBtn" onclick="prevPage()">
+                <i class="fas fa-arrow-left"></i> Previous
+            </button>
+            <button class="nav-button" id="nextBtn" onclick="nextPage()">
+                Next <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Music Player -->
+    <div class="music-player">
+        <button class="music-control" id="playBtn" onclick="toggleMusic()">
+            <i class="fas fa-play"></i>
+        </button>
+        <button class="music-control" onclick="changeVolume(-0.1)">
+            <i class="fas fa-volume-down"></i>
+        </button>
+        <input type="range" min="0" max="1" step="0.01" value="0.5" class="volume-control" id="volumeControl" oninput="setVolume(this.value)">
+        <button class="music-control" onclick="changeVolume(0.1)">
+            <i class="fas fa-volume-up"></i>
+        </button>
+    </div>
+    
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="You Are My Everything - ( Official Lyrics Video ) A heartfelt love song  Romantic Song.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // Current page tracking
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const playBtn = document.getElementById('playBtn');
+        const volumeControl = document.getElementById('volumeControl');
+        const bgMusic = document.getElementById('bgMusic');
+        let isMusicPlaying = false;
+        let isTurningPage = false;
+        
+        // Start the story - hide cover and show first page
+        function startStory() {
+            document.getElementById('cover').style.transform = 'rotateY(180deg)';
+            document.getElementById('cover').style.opacity = '0';
+            document.getElementById('book').style.display = 'block';
+            
+            setTimeout(() => {
+                document.getElementById('cover').style.display = 'none';
+                pages[0].classList.add('active');
+                updateButtons();
+                
+                // Start floating hearts animation
+                startHeartsAnimation();
+            }, 1000);
+            
+            // Try to autoplay music (may not work due to browser restrictions)
+            bgMusic.volume = 0.5;
+            const playPromise = bgMusic.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    isMusicPlaying = true;
+                    playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                })
+                .catch(error => {
+                    console.log("Autoplay prevented. User interaction needed to play audio.");
+                });
+            }
+        }
+        
+        // Page navigation functions
+        function nextPage() {
+            if (isTurningPage) return;
+            
+            if (currentPage < pages.length - 1) {
+                isTurningPage = true;
+                // Turn page animation
+                pages[currentPage].classList.add('turning');
+                
+                setTimeout(() => {
+                    pages[currentPage].classList.remove('active');
+                    pages[currentPage].classList.remove('turning');
+                    currentPage++;
+                    pages[currentPage].classList.add('active');
+                    updateButtons();
+                    
+                    // Add confetti on last page
+                    if (currentPage === pages.length - 1) {
+                        createConfetti();
+                    }
+                    
+                    isTurningPage = false;
+                }, 1000);
+            }
+        }
+        
+        function prevPage() {
+            if (isTurningPage) return;
+            
+            if (currentPage > 0) {
+                isTurningPage = true;
+                pages[currentPage].classList.remove('active');
+                currentPage--;
+                pages[currentPage].classList.add('active');
+                updateButtons();
+                isTurningPage = false;
+            }
+        }
+        
+        // Update navigation buttons state
+        function updateButtons() {
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage === pages.length - 1;
+            
+            // Customize last page button
+            if (currentPage === pages.length - 1) {
+                nextBtn.innerHTML = 'I Love You! <i class="fas fa-heart"></i>';
+                nextBtn.onclick = function() {
+                    createHearts();
+                    alert("I will always love you! ❤️");
+                };
+            } else {
+                nextBtn.innerHTML = 'Next <i class="fas fa-arrow-right"></i>';
+                nextBtn.onclick = nextPage;
+            }
+        }
+        
+        // Music control functions
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            } else {
+                bgMusic.play();
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+        
+        function setVolume(volume) {
+            bgMusic.volume = volume;
+        }
+        
+        function changeVolume(delta) {
+            let newVolume = bgMusic.volume + delta;
+            newVolume = Math.max(0, Math.min(1, newVolume));
+            bgMusic.volume = newVolume;
+            volumeControl.value = newVolume;
+        }
+        
+        // Create floating hearts animation
+        function startHeartsAnimation() {
+            setInterval(() => {
+                createHearts();
+            }, 3000);
+        }
+        
+        function createHearts() {
+            const heartEmojis = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🤎', '🖤', '🤍'];
+            
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 2 + 1) + 'em';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                document.body.appendChild(heart);
+                
+                // Remove heart after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }
+        }
+        
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#ff0000', '#ff6b88', '#ff4757', '#d6336c', '#ffffff'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                
+                // Animation
+                confetti.style.animation = `float ${Math.random() * 3 + 2}s ease-in forwards`;
+                confetti.style.opacity = '1';
+                
+                document.body.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') {
+                nextPage();
+            } else if (e.key === 'ArrowLeft') {
+                prevPage();
+            } else if (e.key === ' ') {
+                toggleMusic();
+            }
+        });
+        
+        // Initialize floating hearts on cover
+        function animateHearts() {
+            const hearts = document.querySelectorAll('.heart');
+            hearts.forEach((heart, index) => {
+                heart.style.animation = `float ${4 + index}s ease-in-out infinite`;
+                heart.style.opacity = '1';
+            });
+        }
+        
+        // Start initial animations
+        setTimeout(animateHearts, 500);
+    </script>
+</body>
+</html>
